@@ -1,47 +1,213 @@
 # VisionForge
 
-**Building an Object Detection System from Scratch with PyTorch**
+### Building an Object Detection System from Scratch with PyTorch
 
-VisionForge is a computer vision project focused on developing an object detection system from the ground up using PyTorch.
+VisionForge is a computer vision project focused on designing and implementing an object detection system using PyTorch.
 
-The goal is to understand and implement the core components of modern object detection architectures rather than relying on ready-made detection frameworks.
+The main objective is to understand how modern object detection systems work by implementing their core components step by step, from dataset loading and image preprocessing to feature extraction, detection, training, and inference.
 
-## Project Goals
+Rather than depending entirely on high-level detection frameworks, VisionForge aims to build a deeper understanding of the underlying architecture, mathematical concepts, and engineering decisions behind object detection.
 
-- Build a custom CNN backbone for visual feature extraction.
-- Implement a neck for multi-scale feature fusion.
-- Develop a detection head for bounding-box prediction and object classification.
-- Implement bounding-box regression and classification losses.
-- Explore Non-Maximum Suppression (NMS) and object detection evaluation metrics.
-- Train and evaluate the detector on a real-world object detection dataset.
+---
 
-## Planned Architecture
+## Project Pipeline
 
-The detector will be developed using the following main components:
+The development process follows a modular pipeline, with each stage responsible for a specific part of the object detection system.
 
-1. **Backbone:** Extracts visual features from input images using convolutional neural networks.
-2. **Neck:** Combines features from different spatial scales to improve object detection.
-3. **Detection Head:** Predicts object locations and class probabilities.
-4. **Post-processing:** Filters predictions and removes duplicate detections using confidence thresholds and NMS.
+```text
+VisionForge Pipeline
+│
+├── 📁 Dataset
+│   └── Pascal VOC 2007
+│
+├── 📁 data/                         ✅ Partially Completed
+│   ├── dataloader.py                ✅ Completed
+│   └── preprocessing.py             🚧 Upcoming
+│
+├── 📁 models/                       🚧 Upcoming
+│   ├── backbone.py
+│   ├── neck.py
+│   └── detection_head.py
+│
+├── 📁 training/                     🚧 Upcoming
+│   ├── loss.py
+│   ├── optimizer.py
+│   └── trainer.py
+│
+├── 📁 evaluation/                   🚧 Upcoming
+│   └── evaluator.py
+│
+├── 📁 inference/                    🚧 Upcoming
+│   └── predict.py
+│
+├── 📁 tests/
+│   └── test_dataloader.py           ✅ Initial test passed
+│
+├── config.json
+├── README.md
+└── .gitignore
+```
 
-## Technology Stack
+### Pipeline Overview
 
-- Python 3.12
-- PyTorch
-- Torchvision
-- NumPy
-- Pillow
-- Matplotlib
-- NVIDIA CUDA
+```text
+Dataset
+   │
+   ▼
+data/
+   ├── dataloader.py
+   └── preprocessing.py
+          │
+          ▼
+models/
+   ├── backbone.py
+   ├── neck.py
+   └── detection_head.py
+          │
+          ▼
+training/
+   ├── loss.py
+   ├── optimizer.py
+   └── trainer.py
+          │
+          ▼
+evaluation/
+   └── evaluator.py
+          │
+          ▼
+inference/
+   └── predict.py
+          │
+          ▼
+    Object Detection
+```
 
-## Development Approach
+---
 
-VisionForge is being developed incrementally. Each component will be implemented, tested, and evaluated independently before being integrated into the complete detection pipeline.
+## Technologies
 
-The main objective is not only to build a working detector, but also to gain a deeper understanding of the mathematics, architecture, and engineering behind object detection.
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| PyTorch | Deep learning framework |
+| CUDA | GPU acceleration |
+| Pillow (PIL) | Image loading and processing |
+| XML ElementTree | Parsing Pascal VOC annotations |
+| Pascal VOC 2007 | Object detection dataset |
 
-## Status
+---
 
-🚧 **Currently in development.**
+## Dataset
 
-More details, experiments, and results will be added as the project progresses.
+VisionForge currently uses the **Pascal VOC 2007** dataset.
+
+The dataset contains images with XML annotations describing the objects present in each image.
+
+Each annotation provides:
+- Object class labels.
+- Bounding box coordinates.
+- Difficult object flags.
+- Truncated object flags.
+
+The dataset is organized into three splits:
+
+| Split | Number of images |
+|---|---:|
+| Training | 2,501 |
+| Validation | 2,510 |
+| Train + Validation | 5,011 |
+
+The dataset is stored locally and excluded from Git tracking.
+
+---
+
+## Development Progress
+
+### Phase 1 — Dataset Preparation and Loading
+
+<text> <badge color="success">Completed</badge> </text>
+
+- [x] Project initialization and GitHub repository setup.
+- [x] Python virtual environment configuration.
+- [x] PyTorch installation.
+- [x] CUDA availability verification.
+- [x] Pascal VOC 2007 dataset download and organization.
+- [x] Custom PyTorch `VOCDataset` implementation.
+- [x] Image loading and RGB conversion.
+- [x] XML annotation parsing.
+- [x] Bounding box extraction.
+- [x] Class label extraction.
+- [x] Difficult and truncated flag extraction.
+- [x] Initial dataloader testing.
+
+### Phase 2 — Image Preprocessing
+
+<badge color="warning">Upcoming</badge>
+
+- [ ] Image resizing.
+- [ ] Bounding box coordinate adjustment.
+- [ ] Image normalization.
+- [ ] Data augmentation.
+- [ ] Preprocessing pipeline testing.
+
+### Phase 3 — Model Architecture
+
+<badge color="secondary">Upcoming</badge>
+
+- [ ] Backbone implementation.
+- [ ] Feature extraction.
+- [ ] Neck implementation.
+- [ ] Multi-scale feature aggregation.
+- [ ] Detection head implementation.
+- [ ] Bounding box and class prediction.
+
+### Phase 4 — Training
+
+<badge color="secondary">Upcoming</badge>
+
+- [ ] Loss function implementation.
+- [ ] Optimizer configuration.
+- [ ] Training loop implementation.
+- [ ] Checkpoint saving.
+- [ ] Training monitoring.
+
+### Phase 5 — Evaluation
+
+<badge color="secondary">Upcoming</badge>
+
+- [ ] Validation pipeline.
+- [ ] Mean Average Precision (mAP).
+- [ ] Intersection over Union (IoU).
+- [ ] Model performance analysis.
+
+### Phase 6 — Inference
+
+<badge color="secondary">Upcoming</badge>
+
+- [ ] Load trained model checkpoints.
+- [ ] Perform object detection on new images.
+- [ ] Apply confidence thresholding.
+- [ ] Non-Maximum Suppression (NMS).
+- [ ] Visualize predicted bounding boxes and class labels.
+
+---
+
+## Current Status
+
+**The first milestone has been completed: a custom PyTorch dataloader for Pascal VOC 2007.**
+
+The dataloader successfully loads images, parses their corresponding XML annotations, and extracts object information, including bounding boxes, class labels, and annotation flags.
+
+Initial testing confirmed that the data loading and annotation extraction pipeline works correctly.
+
+The next milestone is implementing the image preprocessing pipeline.
+
+---
+
+## Project Goal
+
+The long-term goal of VisionForge is to develop a functional object detection system while gaining a practical understanding of the architecture and mathematics behind each component.
+
+The project is being developed incrementally, with each component implemented, tested, and documented before moving to the next stage.
+
+**One component at a time. One step closer to understanding object detection from the ground up.**
