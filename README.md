@@ -14,6 +14,7 @@ Rather than depending entirely on high-level detection frameworks, VisionForge a
 
 The development process follows a modular pipeline, with each stage responsible for a specific part of the object detection system.
 
+```text
 VisionForge Pipeline
 │
 ├── 📁 Dataset
@@ -48,6 +49,7 @@ VisionForge Pipeline
 ├── config.json
 ├── README.md
 └── .gitignore
+```
 
 ### Pipeline Overview
 
