@@ -20,9 +20,9 @@ VisionForge Pipeline
 ├── 📁 Dataset
 │   └── Pascal VOC 2007
 │
-├── 📁 data/                         ✅ Partially Completed
+├── 📁 data/                         🚧 Partially Completed
 │   ├── dataloader.py                ✅ Completed
-│   └── preprocessing.py             🚧 Upcoming
+│   └── preprocessing.py             ✅ Implemented and tested
 │
 ├── 📁 models/                       🚧 Upcoming
 │   ├── backbone.py
@@ -41,7 +41,8 @@ VisionForge Pipeline
 │   └── predict.py
 │
 ├── 📁 tests/
-│   └── test_dataloader.py           ✅ Initial test passed
+│   ├── test_dataloader.py           ✅ Initial tests passed
+│   └── test_preprocessing.py        ✅ Initial tests passed
 │
 ├── config.json
 ├── README.md
@@ -91,6 +92,7 @@ inference/
 | Python | Main programming language |
 | PyTorch | Deep learning framework |
 | CUDA | GPU acceleration |
+| NumPy | Image array manipulation |
 | Pillow (PIL) | Image loading and processing |
 | XML ElementTree | Parsing Pascal VOC annotations |
 | Pascal VOC 2007 | Object detection dataset |
@@ -125,7 +127,7 @@ The dataset is stored locally and excluded from Git tracking.
 
 ### Phase 1 — Dataset Preparation and Loading
 
-<text> <badge color="success">Completed</badge> </text>
+✅ **Completed**
 
 - [x] Project initialization and GitHub repository setup.
 - [x] Python virtual environment configuration.
@@ -142,17 +144,20 @@ The dataset is stored locally and excluded from Git tracking.
 
 ### Phase 2 — Image Preprocessing
 
-<badge color="warning">Upcoming</badge>
+🚧 **Partially Completed**
 
-- [ ] Image resizing.
-- [ ] Bounding box coordinate adjustment.
-- [ ] Image normalization.
+- [x] Image resizing while preserving aspect ratio.
+- [x] Letterbox padding to produce fixed-size images.
+- [x] Bounding box coordinate adjustment after resizing and padding.
+- [x] Conversion of images into PyTorch tensors.
+- [x] Pixel value scaling to the [0, 1] range.
+- [x] Initial preprocessing pipeline testing.
 - [ ] Data augmentation.
-- [ ] Preprocessing pipeline testing.
+- [ ] Additional preprocessing validation and testing.
 
 ### Phase 3 — Model Architecture
 
-<badge color="secondary">Upcoming</badge>
+🚧 **Upcoming**
 
 - [ ] Backbone implementation.
 - [ ] Feature extraction.
@@ -163,7 +168,7 @@ The dataset is stored locally and excluded from Git tracking.
 
 ### Phase 4 — Training
 
-<badge color="secondary">Upcoming</badge>
+🚧 **Upcoming**
 
 - [ ] Loss function implementation.
 - [ ] Optimizer configuration.
@@ -173,7 +178,7 @@ The dataset is stored locally and excluded from Git tracking.
 
 ### Phase 5 — Evaluation
 
-<badge color="secondary">Upcoming</badge>
+🚧 **Upcoming**
 
 - [ ] Validation pipeline.
 - [ ] Mean Average Precision (mAP).
@@ -182,7 +187,7 @@ The dataset is stored locally and excluded from Git tracking.
 
 ### Phase 6 — Inference
 
-<badge color="secondary">Upcoming</badge>
+🚧 **Upcoming**
 
 - [ ] Load trained model checkpoints.
 - [ ] Perform object detection on new images.
@@ -194,13 +199,21 @@ The dataset is stored locally and excluded from Git tracking.
 
 ## Current Status
 
-**The first milestone has been completed: a custom PyTorch dataloader for Pascal VOC 2007.**
+**The first stage of VisionForge is completed, and the core image preprocessing pipeline has been implemented and tested.**
 
-The dataloader successfully loads images, parses their corresponding XML annotations, and extracts object information, including bounding boxes, class labels, and annotation flags.
+The custom PyTorch dataloader successfully loads Pascal VOC 2007 images and parses their corresponding XML annotations, extracting bounding boxes, class labels, and annotation flags.
 
-Initial testing confirmed that the data loading and annotation extraction pipeline works correctly.
+The preprocessing pipeline now handles:
 
-The next milestone is implementing the image preprocessing pipeline.
+- Resizing images while preserving their aspect ratio.
+- Adding padding to produce fixed-size 640 × 640 images.
+- Adjusting bounding box coordinates to match the image transformations.
+- Converting images into PyTorch tensors.
+- Scaling pixel values to the [0, 1] range.
+
+Initial tests for both the dataloader and preprocessing pipeline have passed.
+
+The next step is to complete the remaining preprocessing work, including data augmentation, before moving on to the model architecture.
 
 ---
 
