@@ -14,7 +14,6 @@ Rather than depending entirely on high-level detection frameworks, VisionForge a
 
 The development process follows a modular pipeline, with each stage responsible for a specific part of the object detection system.
 
-```text
 VisionForge Pipeline
 │
 ├── 📁 Dataset
@@ -22,7 +21,8 @@ VisionForge Pipeline
 │
 ├── 📁 data/                         🚧 Partially Completed
 │   ├── dataloader.py                ✅ Completed
-│   └── preprocessing.py             ✅ Implemented and tested
+│   ├── preprocessing.py             ✅ Implemented and tested
+│   └── augmentation.py              🚧 Upcoming
 │
 ├── 📁 models/                       🚧 Upcoming
 │   ├── backbone.py
@@ -42,12 +42,12 @@ VisionForge Pipeline
 │
 ├── 📁 tests/
 │   ├── test_dataloader.py           ✅ Initial tests passed
-│   └── test_preprocessing.py        ✅ Initial tests passed
+│   ├── test_preprocessing.py        ✅ Initial tests passed
+│   └── test_augmentation.py         🚧 Upcoming
 │
 ├── config.json
 ├── README.md
 └── .gitignore
-```
 
 ### Pipeline Overview
 
