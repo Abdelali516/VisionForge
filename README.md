@@ -23,7 +23,7 @@ VisionForge Pipeline
 ├── 📁 data/                         🚧 Partially Completed
 │   ├── dataloader.py                ✅ Completed
 │   ├── preprocessing.py             ✅ Implemented and tested
-│   └── augmentation.py              🚧 Upcoming
+│   └── augmentation.py              ✅ Implemented
 │
 ├── 📁 models/                       🚧 Upcoming
 │   ├── backbone.py
@@ -145,17 +145,28 @@ The dataset is stored locally and excluded from Git tracking.
 - [x] Difficult and truncated flag extraction.
 - [x] Initial dataloader testing.
 
-### Phase 2 — Image Preprocessing
+### Phase 2 — Image Preprocessing and Augmentation
 
 🚧 **Partially Completed**
 
+**Image preprocessing**
 - [x] Image resizing while preserving aspect ratio.
 - [x] Letterbox padding to produce fixed-size images.
 - [x] Bounding box coordinate adjustment after resizing and padding.
 - [x] Conversion of images into PyTorch tensors.
 - [x] Pixel value scaling to the [0, 1] range.
 - [x] Initial preprocessing pipeline testing.
-- [ ] Data augmentation.
+
+**Data augmentation**
+- [x] Random horizontal flipping.
+- [x] Random vertical flipping (configurable, disabled by default).
+- [x] Random cropping with bounding box clipping.
+- [x] Object visibility thresholding after cropping.
+- [x] Random scaling with padding.
+- [x] Random translation with bounding box adjustment.
+- [x] Color jitter (brightness, contrast, and saturation).
+- [x] Synchronization of bounding boxes, labels, and annotation flags.
+- [ ] Augmentation pipeline testing.
 - [ ] Additional preprocessing validation and testing.
 
 ### Phase 3 — Model Architecture
@@ -202,21 +213,29 @@ The dataset is stored locally and excluded from Git tracking.
 
 ## Current Status
 
-**The first stage of VisionForge is completed, and the core image preprocessing pipeline has been implemented and tested.**
+**The custom dataloader and image preprocessing pipeline have been implemented, and initial tests for the dataloader and preprocessing have passed.**
 
 The custom PyTorch dataloader successfully loads Pascal VOC 2007 images and parses their corresponding XML annotations, extracting bounding boxes, class labels, and annotation flags.
 
-The preprocessing pipeline now handles:
+The preprocessing pipeline handles:
 
 - Resizing images while preserving their aspect ratio.
 - Adding padding to produce fixed-size 640 × 640 images.
-- Adjusting bounding box coordinates to match the image transformations.
+- Adjusting bounding box coordinates to match image transformations.
 - Converting images into PyTorch tensors.
 - Scaling pixel values to the [0, 1] range.
 
-Initial tests for both the dataloader and preprocessing pipeline have passed.
+The augmentation module has also been implemented. It currently supports:
 
-The next step is to complete the remaining preprocessing work, including data augmentation, before moving on to the model architecture.
+- Horizontal and configurable vertical flipping.
+- Random cropping and object visibility filtering.
+- Random scaling and translation.
+- Brightness, contrast, and saturation adjustments.
+- Synchronization of bounding boxes and object metadata after geometric transformations.
+
+The augmentation module still requires dedicated testing to verify its behavior across individual transformations and combined augmentation operations.
+
+The next step is to build and run the augmentation tests before moving on to the model architecture.
 
 ---
 
