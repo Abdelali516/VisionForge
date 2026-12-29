@@ -25,10 +25,10 @@ VisionForge Pipeline
 │   ├── preprocessing.py             ✅ Implemented and tested
 │   └── augmentation.py              ✅ Implemented and tested
 │
-├── 📁 models/                       🚧 Upcoming
-│   ├── backbone.py
-│   ├── neck.py
-│   └── detection_head.py
+├── 📁 models/                       🚧 In Progress
+│   ├── backbone.py                  ✅ Implemented and tested
+│   ├── neck.py                      ⏳ Upcoming
+│   └── detection_head.py            ⏳ Upcoming
 │
 ├── 📁 training/                     🚧 Upcoming
 │   ├── loss.py
@@ -44,7 +44,8 @@ VisionForge Pipeline
 ├── 📁 tests/
 │   ├── test_dataloader.py           ✅ Initial tests passed
 │   ├── test_preprocessing.py        ✅ Initial tests passed
-│   └── test_augmentation.py         ✅ Initial tests passed
+│   ├── test_augmentation.py         ✅ Initial tests passed
+│   └── test_backbone.py             ✅ All 4 tests passed
 │
 ├── config.json
 ├── README.md
@@ -172,14 +173,26 @@ The dataset is stored locally and excluded from Git tracking.
 
 ### Phase 3 — Model Architecture
 
-🚧 **Upcoming**
+<badge color="info">In Progress</badge>
 
-- [ ] Backbone implementation.
-- [ ] Feature extraction.
-- [ ] Neck implementation.
+**Backbone**
+- [x] Custom CNN backbone implementation.
+- [x] Convolution blocks using Conv2D, Batch Normalization, and ReLU.
+- [x] Multi-stage feature extraction.
+- [x] Multi-scale feature outputs.
+- [x] Backbone unit testing (4 tests passed).
+
+**Neck**
+- [ ] Feature map processing.
+- [ ] Upsampling and downsampling.
 - [ ] Multi-scale feature aggregation.
+- [ ] Neck implementation and testing.
+
+**Detection Head**
 - [ ] Detection head implementation.
-- [ ] Bounding box and class prediction.
+- [ ] Bounding box prediction.
+- [ ] Class prediction.
+- [ ] Detection head testing.
 
 ### Phase 4 — Training
 
@@ -214,7 +227,7 @@ The dataset is stored locally and excluded from Git tracking.
 
 ## Current Status
 
-**The dataset loading, image preprocessing, and data augmentation modules have been implemented and have passed their initial tests.**
+**The dataset preparation pipeline and initial CNN backbone have been implemented and tested.**
 
 The custom PyTorch dataloader successfully loads Pascal VOC 2007 images and parses their corresponding XML annotations, extracting bounding boxes, class labels, and annotation flags.
 
@@ -236,7 +249,29 @@ The augmentation module supports:
 
 Initial tests for the dataloader, preprocessing, and augmentation modules have passed. The augmentation tests cover individual transformations, metadata synchronization, empty bounding boxes, and combined augmentation operations.
 
-The data preparation pipeline is now ready for the next development stage: implementing the model architecture.
+The first model architecture component, `models/backbone.py`, has also been implemented.
+
+The custom CNN backbone uses:
+
+- Conv2D layers.
+- Batch Normalization.
+- ReLU activation.
+- Multiple convolution stages with different channel dimensions.
+- Strided convolutions for spatial downsampling.
+- Four feature outputs at different resolutions for subsequent processing by the neck.
+
+The backbone currently produces the following feature maps for a 640 × 640 RGB input:
+
+| Feature | Channels | Resolution |
+|---|---:|---:|
+| Stage 1 | 64 | 160 × 160 |
+| Stage 2 | 128 | 80 × 80 |
+| Stage 3 | 256 | 40 × 40 |
+| Stage 4 | 512 | 20 × 20 |
+
+All four initial backbone tests passed, covering output dimensions, batch size, invalid input channels, and gradient propagation.
+
+**The next development step is implementing `models/neck.py`, which will combine feature maps extracted by the backbone at different resolutions.**
 
 ---
 
